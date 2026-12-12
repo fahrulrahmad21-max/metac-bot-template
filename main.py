@@ -712,7 +712,7 @@ if __name__ == "__main__":
     # uncomment and edit to pin specific models.
     template_bot = FallTemplateBot2026(
         research_reports_per_question=1,
-        predictions_per_research_report=5,
+        predictions_per_research_report=3,
         use_research_summary_to_forecast=False,
         publish_reports_to_metaculus=publish_to_metaculus,
         folder_to_save_reports_to=None,
@@ -720,19 +720,19 @@ if __name__ == "__main__":
         extra_metadata_in_explanation=True,
         llms={
             "default": GeneralLlm(
-                model="openrouter/openai/gpt-4o-mini",
+                model="openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
                 temperature=0.3,
                 timeout=120,
                 allowed_tries=2,
             ),
-            "summarizer": "openrouter/openai/gpt-4o-mini",
+            "summarizer": "openrouter/google/gemma-4-31b-it:free",
             "researcher": GeneralLlm(
-                model="openrouter/perplexity/sonar",
+                model="openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
                 temperature=0.2,
                 timeout=120,
                 allowed_tries=2,
             ),
-            "parser": "openrouter/openai/gpt-4o-mini",
+            "parser": "openrouter/google/gemma-4-31b-it:free",
         },
     )
 
